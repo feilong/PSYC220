@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PSYC 220 Mock Final Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: a two-up stage -- the question just answered on the left, the live one
+   on the right -- under a strip of numbered answer-sheet bubbles. Stacks to one
+   column on a phone, live question first. */
+:root {
+  --paper: #edf0f4;
+  --card: #ffffff;
+  --sunk: #f6f8fa;
+  --ink: #18212d;
+  --muted: #586374;
+  --line: #d3d9e2;
+  --accent: #1f4fb8;
+  --accent-soft: #e3ebfa;
+  --right: #17713f;
+  --right-soft: #e1f1e7;
+  --wrong: #b42318;
+  --wrong-soft: #fbe5e2;
+  --on-mark: #ffffff;
+  --shadow: 0 1px 2px rgb(16 24 40 / .06), 0 10px 26px -14px rgb(16 24 40 / .22);
+  --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --step--1: clamp(.8rem, .7rem + .25vw, 1rem);
+  --step-0: clamp(1rem, .7rem + .85vw, 1.6rem);
+  --step-1: clamp(1.25rem, .95rem + .9vw, 1.9rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e1318; --card: #18202a; --sunk: #131a22; --ink: #e7ecf2;
+    --muted: #9aa6b5; --line: #2c3744; --accent: #8fb2ff; --accent-soft: #1c2944;
+    --right: #5cd193; --right-soft: #12301f; --wrong: #ff8f84; --wrong-soft: #3a1714;
+    --on-mark: #0e1318;
+    --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px -14px rgb(0 0 0 / .65);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0e1318; --card: #18202a; --sunk: #131a22; --ink: #e7ecf2;
+  --muted: #9aa6b5; --line: #2c3744; --accent: #8fb2ff; --accent-soft: #1c2944;
+  --right: #5cd193; --right-soft: #12301f; --wrong: #ff8f84; --wrong-soft: #3a1714;
+  --on-mark: #0e1318;
+  --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px -14px rgb(0 0 0 / .65);
+  color-scheme: dark;
+}
+
+html, body { background: var(--paper); color: var(--ink); }
+body { margin: 0; font-family: var(--f-body); font-size: var(--step-0); line-height: 1.4; }
+.wrap {
+  max-width: 1680px; margin-inline: auto; box-sizing: border-box;
+  padding-inline: clamp(16px, 2.5vw, 44px); padding-block: clamp(12px, 2vh, 26px) 28px;
+  display: grid; gap: clamp(12px, 2vh, 22px);
+}
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- top bar ---------------------------------------------------------- */
+.bar {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title ctrl" "sheet sheet";
+  align-items: end; gap: 12px 24px;
+}
+.title { grid-area: title; min-width: 0; }
+.home { display: inline-block; margin-bottom: .35em; font: 600 var(--step--1)/1.3 var(--f-mono); color: var(--accent); text-decoration: none; }
+.home:hover { text-decoration: underline; }
+.eyebrow {
+  margin: 0; font: 600 var(--step--1)/1.3 var(--f-mono); color: var(--muted);
+  letter-spacing: .04em;
+}
+h1 { margin: .1em 0 0; font-size: var(--step-1); line-height: 1.1; text-wrap: balance; }
+.ctrl { grid-area: ctrl; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: end; }
+.tally {
+  margin: 0 8px 0 0; font: 500 var(--step--1)/1 var(--f-mono); color: var(--muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.tally b { color: var(--ink); font-weight: 600; }
+.btn {
+  font: 700 var(--step--1)/1 var(--f-body); color: var(--ink);
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 8px;
+  padding: .6em .9em; cursor: pointer;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.btn:disabled { color: var(--muted); cursor: default; opacity: .55; }
+.btn.quiet { background: transparent; }
+.btn.armed { background: var(--wrong); border-color: var(--wrong); color: var(--on-mark); }
+
+.sheet { grid-area: sheet; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.grp { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.grp-label { font: 600 var(--step--1)/1 var(--f-mono); color: var(--muted); margin-right: 2px; }
+.dots { display: flex; flex-wrap: wrap; gap: 4px; }
+.dot {
+  font: 600 calc(var(--step--1) * .9)/1 var(--f-mono); font-variant-numeric: tabular-nums;
+  width: 2.3em; height: 1.6em; padding: 0; border-radius: 50%;
+  border: 1.5px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer;
+}
+.dot:hover { border-color: var(--accent); color: var(--accent); }
+.dot.right { background: var(--right); border-color: var(--right); color: var(--on-mark); }
+.dot.wrong { background: var(--wrong); border-color: var(--wrong); color: var(--on-mark); }
+.dot[aria-current="step"] { outline: 2.5px solid var(--accent); outline-offset: 2px; color: var(--ink); }
+.dot.right[aria-current="step"], .dot.wrong[aria-current="step"] { color: var(--on-mark); }
+
+/* ---- stage ------------------------------------------------------------ */
+.stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 32px); align-items: start; }
+.slot { min-width: 0; }
+.card {
+  box-sizing: border-box; background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: clamp(16px, 1.8vw, 30px); display: grid; gap: .85em;
+}
+.slot-cur .card { box-shadow: var(--shadow), 0 0 0 3px var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.slot-prev .card { background: var(--sunk); }
+.card:focus { outline: none; }
+.card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.q-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .35em .9em;
+  font: 600 var(--step--1)/1.25 var(--f-mono); color: var(--muted);
+}
+.role { text-transform: uppercase; letter-spacing: .09em; }
+.slot-cur .role { color: var(--accent); }
+.num { color: var(--ink); font-variant-numeric: tabular-nums; }
+.num .of { color: var(--muted); font-weight: 500; }
+.topic b { font-weight: 600; }
+.verdict {
+  margin-left: auto; display: inline-flex; align-items: center; gap: .35em;
+  padding: .3em .7em; border-radius: 999px; font: 700 var(--step--1)/1 var(--f-body);
+  background: transparent; color: var(--muted); border: 1.5px dashed var(--line);
+}
+.verdict svg { width: 1.05em; height: 1.05em; }
+.verdict.right { background: var(--right-soft); color: var(--right); border: 1.5px solid transparent; }
+.verdict.wrong { background: var(--wrong-soft); color: var(--wrong); border: 1.5px solid transparent; }
+
+.stem { margin: 0; text-wrap: pretty; }
+.opts { list-style: none; margin: 0; padding: 0; display: grid; gap: .45em; }
+.opt {
+  width: 100%; box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr) 1.2em;
+  align-items: center; gap: .7em; padding: .5em .75em; text-align: left;
+  font: inherit; line-height: 1.35; color: var(--ink); background: transparent;
+  border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer;
+}
+.opt:disabled { cursor: default; }
+.opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.opt:hover:not(:disabled) .bubble { color: var(--accent); }
+.opt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.bubble {
+  display: inline-grid; place-items: center; width: 2.1em; height: 1.45em; border-radius: 50%;
+  border: 1.5px solid currentColor; color: var(--muted); font: 600 .75em/1 var(--f-mono);
+}
+.text { min-width: 0; overflow-wrap: anywhere; }
+.mark svg { display: block; width: 1.2em; height: 1.2em; }
+.done .opt { color: var(--muted); border-color: color-mix(in srgb, var(--line) 70%, transparent); }
+.done .opt.key { color: var(--ink); border-color: var(--right); background: var(--right-soft); }
+.done .opt.key .bubble { background: var(--right); border-color: var(--right); color: var(--on-mark); }
+.done .opt.key .mark { color: var(--right); }
+.done .opt.miss { color: var(--ink); border-color: var(--wrong); background: var(--wrong-soft); }
+.done .opt.miss .bubble { background: var(--wrong); border-color: var(--wrong); color: var(--on-mark); }
+.done .opt.miss .mark { color: var(--wrong); }
+mjx-container { color: inherit; }
+
+/* ---- intro and results ------------------------------------------------ */
+.panel h2 { margin: 0; font-size: var(--step-1); line-height: 1.15; text-wrap: balance; }
+.how { margin: 0; padding-left: 1.1em; display: grid; gap: .4em; }
+.how li::marker { color: var(--muted); }
+kbd {
+  font: 600 .78em/1 var(--f-mono); padding: .2em .45em; border-radius: 5px;
+  border: 1.5px solid var(--line); border-bottom-width: 3px; background: var(--card);
+}
+.score { margin: 0; font-size: var(--step-1); font-weight: 700; font-variant-numeric: tabular-nums; }
+.score-sub { margin: -.4em 0 0; color: var(--muted); font-size: var(--step--1); }
+.topics { display: grid; grid-template-columns: minmax(0, auto) minmax(4rem, 1fr) auto; gap: .55em .9em; align-items: center; font-size: var(--step--1); }
+.topics .t-name b { font-family: var(--f-mono); font-weight: 600; margin-right: .4em; }
+.meter { height: .6em; border-radius: 999px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--right); border-radius: inherit; }
+.topics .t-n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.review { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--step--1); color: var(--muted); }
+.review .dot { font-size: var(--step--1); }
+.appendix {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 12px clamp(16px, 1.8vw, 30px); font-size: var(--step--1);
+}
+.appendix summary { cursor: pointer; font: 600 var(--step--1)/1.3 var(--f-mono); color: var(--accent); }
+.appendix .t-appendix { overflow-x: auto; margin-top: 10px; }
+.appendix .t-note { margin: 0 0 10px; color: var(--muted); max-width: 62ch; }
+.t-table { border-collapse: collapse; font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.t-table th, .t-table td { border: 1px solid var(--line); padding: .2em .7em; text-align: right; }
+.t-table thead th { background: var(--sunk); text-align: center; }
+.t-table th.lab, .t-table tbody th { text-align: left; background: var(--sunk); }
+.t-table tbody tr:nth-child(5n) > * { border-bottom: 2px solid var(--muted); }
+.foot { margin: 0; font-size: var(--step--1); color: var(--muted); }
+
+#store { position: absolute; left: -300vw; top: 0; width: 46rem; visibility: hidden; pointer-events: none; }
+
+@media (max-width: 880px) {
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  .slot-cur { order: -1; }
+}
+@media (max-width: 620px) {
+  .bar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "ctrl" "sheet"; align-items: start; }
+  .ctrl { justify-content: start; }
+  .verdict { margin-left: 0; }
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$']] },
+  svg: { fontCache: 'global' },
+  // Equations sit inside the answer buttons; keep them out of the tab order.
+  options: { menuOptions: { settings: { inTabOrder: false } } }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <div class="title">
+      <a class="home" href="../mock_exams.html">← All mock exams</a>
+      <p class="eyebrow">PSYC 220 · Practice for the final exam, Tuesday, December 8</p>
+      <h1>Mock Final Exam</h1>
+    </div>
+    <div class="ctrl">
+      <p class="tally" id="tally"></p>
+      <button type="button" class="btn" id="back" title="Previous question (←)">← Back</button>
+      <button type="button" class="btn" id="next" title="Next question (→)">Next →</button>
+      <button type="button" class="btn quiet" id="reset">Start over</button>
+    </div>
+    <nav class="sheet" id="sheet" aria-label="Jump to a question"></nav>
+  </header>
+  <main class="stage">
+    <section class="slot slot-prev" id="slot-prev" aria-label="Previous question"></section>
+    <section class="slot slot-cur" id="slot-cur" aria-label="Current question"></section>
+  </main>
+  <details class="appendix"><summary>The $t$-, $F$- and $r$-tables</summary><div class="t-appendix"><p class="t-note">Each entry is the critical value $t^{\ast}$ that leaves probability $\alpha$ in the right tail of a $t$-distribution with $df$ degrees of freedom. For a one-tailed test, use the one-tailed $\alpha$ column; for a two-tailed test, the two-tailed one.</p><table class="t-table"><thead><tr><th class="lab">one-tailed $\alpha$</th><th>.10</th><th>.05</th><th>.025</th><th>.01</th><th>.005</th><th>.0005</th></tr><tr><th class="lab">two-tailed $\alpha$</th><th>.20</th><th>.10</th><th>.05</th><th>.02</th><th>.01</th><th>.001</th></tr><tr><th class="lab">$df$</th><th colspan="6">critical value $t^{\ast}$</th></tr></thead><tbody><tr><th>1</th><td>3.078</td><td>6.314</td><td>12.706</td><td>31.821</td><td>63.657</td><td>636.619</td></tr><tr><th>2</th><td>1.886</td><td>2.920</td><td>4.303</td><td>6.965</td><td>9.925</td><td>31.599</td></tr><tr><th>3</th><td>1.638</td><td>2.353</td><td>3.182</td><td>4.541</td><td>5.841</td><td>12.924</td></tr><tr><th>4</th><td>1.533</td><td>2.132</td><td>2.776</td><td>3.747</td><td>4.604</td><td>8.610</td></tr><tr><th>5</th><td>1.476</td><td>2.015</td><td>2.571</td><td>3.365</td><td>4.032</td><td>6.869</td></tr><tr><th>6</th><td>1.440</td><td>1.943</td><td>2.447</td><td>3.143</td><td>3.707</td><td>5.959</td></tr><tr><th>7</th><td>1.415</td><td>1.895</td><td>2.365</td><td>2.998</td><td>3.499</td><td>5.408</td></tr><tr><th>8</th><td>1.397</td><td>1.860</td><td>2.306</td><td>2.896</td><td>3.355</td><td>5.041</td></tr><tr><th>9</th><td>1.383</td><td>1.833</td><td>2.262</td><td>2.821</td><td>3.250</td><td>4.781</td></tr><tr><th>10</th><td>1.372</td><td>1.812</td><td>2.228</td><td>2.764</td><td>3.169</td><td>4.587</td></tr><tr><th>11</th><td>1.363</td><td>1.796</td><td>2.201</td><td>2.718</td><td>3.106</td><td>4.437</td></tr><tr><th>12</th><td>1.356</td><td>1.782</td><td>2.179</td><td>2.681</td><td>3.055</td><td>4.318</td></tr><tr><th>13</th><td>1.350</td><td>1.771</td><td>2.160</td><td>2.650</td><td>3.012</td><td>4.221</td></tr><tr><th>14</th><td>1.345</td><td>1.761</td><td>2.145</td><td>2.624</td><td>2.977</td><td>4.140</td></tr><tr><th>15</th><td>1.341</td><td>1.753</td><td>2.131</td><td>2.602</td><td>2.947</td><td>4.073</td></tr><tr><th>16</th><td>1.337</td><td>1.746</td><td>2.120</td><td>2.583</td><td>2.921</td><td>4.015</td></tr><tr><th>17</th><td>1.333</td><td>1.740</td><td>2.110</td><td>2.567</td><td>2.898</td><td>3.965</td></tr><tr><th>18</th><td>1.330</td><td>1.734</td><td>2.101</td><td>2.552</td><td>2.878</td><td>3.922</td></tr><tr><th>19</th><td>1.328</td><td>1.729</td><td>2.093</td><td>2.539</td><td>2.861</td><td>3.883</td></tr><tr><th>20</th><td>1.325</td><td>1.725</td><td>2.086</td><td>2.528</td><td>2.845</td><td>3.850</td></tr><tr><th>21</th><td>1.323</td><td>1.721</td><td>2.080</td><td>2.518</td><td>2.831</td><td>3.819</td></tr><tr><th>22</th><td>1.321</td><td>1.717</td><td>2.074</td><td>2.508</td><td>2.819</td><td>3.792</td></tr><tr><th>23</th><td>1.319</td><td>1.714</td><td>2.069</td><td>2.500</td><td>2.807</td><td>3.768</td></tr><tr><th>24</th><td>1.318</td><td>1.711</td><td>2.064</td><td>2.492</td><td>2.797</td><td>3.745</td></tr><tr><th>25</th><td>1.316</td><td>1.708</td><td>2.060</td><td>2.485</td><td>2.787</td><td>3.725</td></tr><tr><th>26</th><td>1.315</td><td>1.706</td><td>2.056</td><td>2.479</td><td>2.779</td><td>3.707</td></tr><tr><th>27</th><td>1.314</td><td>1.703</td><td>2.052</td><td>2.473</td><td>2.771</td><td>3.690</td></tr><tr><th>28</th><td>1.313</td><td>1.701</td><td>2.048</td><td>2.467</td><td>2.763</td><td>3.674</td></tr><tr><th>29</th><td>1.311</td><td>1.699</td><td>2.045</td><td>2.462</td><td>2.756</td><td>3.659</td></tr><tr><th>30</th><td>1.310</td><td>1.697</td><td>2.042</td><td>2.457</td><td>2.750</td><td>3.646</td></tr><tr><th>40</th><td>1.303</td><td>1.684</td><td>2.021</td><td>2.423</td><td>2.704</td><td>3.551</td></tr><tr><th>50</th><td>1.299</td><td>1.676</td><td>2.009</td><td>2.403</td><td>2.678</td><td>3.496</td></tr><tr><th>60</th><td>1.296</td><td>1.671</td><td>2.000</td><td>2.390</td><td>2.660</td><td>3.460</td></tr><tr><th>80</th><td>1.292</td><td>1.664</td><td>1.990</td><td>2.374</td><td>2.639</td><td>3.416</td></tr><tr><th>100</th><td>1.290</td><td>1.660</td><td>1.984</td><td>2.364</td><td>2.626</td><td>3.390</td></tr><tr><th>120</th><td>1.289</td><td>1.658</td><td>1.980</td><td>2.358</td><td>2.617</td><td>3.373</td></tr></tbody></table></div><div class="t-appendix"><p class="t-note">Each entry is the critical value $F^{\ast}$ at $\alpha = .05$: it leaves probability .05 in the right tail of an $F$-distribution. The column is the numerator ($df$ between) and the row the denominator ($df$ within).</p><table class="t-table compact"><thead><tr><th class="lab" rowspan="2">$df$ within</th><th colspan="6">$df$ between (numerator)</th></tr><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><th>1</th><td>161.45</td><td>199.50</td><td>215.71</td><td>224.58</td><td>230.16</td><td>233.99</td></tr><tr><th>2</th><td>18.51</td><td>19.00</td><td>19.16</td><td>19.25</td><td>19.30</td><td>19.33</td></tr><tr><th>3</th><td>10.13</td><td>9.55</td><td>9.28</td><td>9.12</td><td>9.01</td><td>8.94</td></tr><tr><th>4</th><td>7.71</td><td>6.94</td><td>6.59</td><td>6.39</td><td>6.26</td><td>6.16</td></tr><tr><th>5</th><td>6.61</td><td>5.79</td><td>5.41</td><td>5.19</td><td>5.05</td><td>4.95</td></tr><tr><th>6</th><td>5.99</td><td>5.14</td><td>4.76</td><td>4.53</td><td>4.39</td><td>4.28</td></tr><tr><th>7</th><td>5.59</td><td>4.74</td><td>4.35</td><td>4.12</td><td>3.97</td><td>3.87</td></tr><tr><th>8</th><td>5.32</td><td>4.46</td><td>4.07</td><td>3.84</td><td>3.69</td><td>3.58</td></tr><tr><th>9</th><td>5.12</td><td>4.26</td><td>3.86</td><td>3.63</td><td>3.48</td><td>3.37</td></tr><tr><th>10</th><td>4.96</td><td>4.10</td><td>3.71</td><td>3.48</td><td>3.33</td><td>3.22</td></tr><tr><th>11</th><td>4.84</td><td>3.98</td><td>3.59</td><td>3.36</td><td>3.20</td><td>3.09</td></tr><tr><th>12</th><td>4.75</td><td>3.89</td><td>3.49</td><td>3.26</td><td>3.11</td><td>3.00</td></tr><tr><th>13</th><td>4.67</td><td>3.81</td><td>3.41</td><td>3.18</td><td>3.03</td><td>2.92</td></tr><tr><th>14</th><td>4.60</td><td>3.74</td><td>3.34</td><td>3.11</td><td>2.96</td><td>2.85</td></tr><tr><th>15</th><td>4.54</td><td>3.68</td><td>3.29</td><td>3.06</td><td>2.90</td><td>2.79</td></tr><tr><th>16</th><td>4.49</td><td>3.63</td><td>3.24</td><td>3.01</td><td>2.85</td><td>2.74</td></tr><tr><th>17</th><td>4.45</td><td>3.59</td><td>3.20</td><td>2.96</td><td>2.81</td><td>2.70</td></tr><tr><th>18</th><td>4.41</td><td>3.55</td><td>3.16</td><td>2.93</td><td>2.77</td><td>2.66</td></tr><tr><th>19</th><td>4.38</td><td>3.52</td><td>3.13</td><td>2.90</td><td>2.74</td><td>2.63</td></tr><tr><th>20</th><td>4.35</td><td>3.49</td><td>3.10</td><td>2.87</td><td>2.71</td><td>2.60</td></tr><tr><th>21</th><td>4.32</td><td>3.47</td><td>3.07</td><td>2.84</td><td>2.68</td><td>2.57</td></tr><tr><th>22</th><td>4.30</td><td>3.44</td><td>3.05</td><td>2.82</td><td>2.66</td><td>2.55</td></tr><tr><th>23</th><td>4.28</td><td>3.42</td><td>3.03</td><td>2.80</td><td>2.64</td><td>2.53</td></tr><tr><th>24</th><td>4.26</td><td>3.40</td><td>3.01</td><td>2.78</td><td>2.62</td><td>2.51</td></tr><tr><th>25</th><td>4.24</td><td>3.39</td><td>2.99</td><td>2.76</td><td>2.60</td><td>2.49</td></tr><tr><th>26</th><td>4.23</td><td>3.37</td><td>2.98</td><td>2.74</td><td>2.59</td><td>2.47</td></tr><tr><th>27</th><td>4.21</td><td>3.35</td><td>2.96</td><td>2.73</td><td>2.57</td><td>2.46</td></tr><tr><th>28</th><td>4.20</td><td>3.34</td><td>2.95</td><td>2.71</td><td>2.56</td><td>2.45</td></tr><tr><th>29</th><td>4.18</td><td>3.33</td><td>2.93</td><td>2.70</td><td>2.55</td><td>2.43</td></tr><tr><th>30</th><td>4.17</td><td>3.32</td><td>2.92</td><td>2.69</td><td>2.53</td><td>2.42</td></tr><tr><th>40</th><td>4.08</td><td>3.23</td><td>2.84</td><td>2.61</td><td>2.45</td><td>2.34</td></tr><tr><th>50</th><td>4.03</td><td>3.18</td><td>2.79</td><td>2.56</td><td>2.40</td><td>2.29</td></tr><tr><th>60</th><td>4.00</td><td>3.15</td><td>2.76</td><td>2.53</td><td>2.37</td><td>2.25</td></tr><tr><th>80</th><td>3.96</td><td>3.11</td><td>2.72</td><td>2.49</td><td>2.33</td><td>2.21</td></tr><tr><th>100</th><td>3.94</td><td>3.09</td><td>2.70</td><td>2.46</td><td>2.31</td><td>2.19</td></tr></tbody></table></div><div class="t-appendix"><p class="t-note">Each entry is the critical value $r^{\ast}$ for Pearson's $r$ with $df = n - 2$. Reject $H_0: \rho = 0$ when $|r| \geq r^{\ast}$ for a two-tailed test, or when $r$ is beyond $r^{\ast}$ on the predicted side for a one-tailed test.</p><table class="t-table compact"><thead><tr><th class="lab">one-tailed $\alpha$</th><th>.05</th><th>.025</th><th>.01</th><th>.005</th></tr><tr><th class="lab">two-tailed $\alpha$</th><th>.10</th><th>.05</th><th>.02</th><th>.01</th></tr><tr><th class="lab">$df = n - 2$</th><th colspan="4">critical value $r^{\ast}$</th></tr></thead><tbody><tr><th>1</th><td>.988</td><td>.997</td><td>.9995</td><td>.9999</td></tr><tr><th>2</th><td>.900</td><td>.950</td><td>.980</td><td>.990</td></tr><tr><th>3</th><td>.805</td><td>.878</td><td>.934</td><td>.959</td></tr><tr><th>4</th><td>.729</td><td>.811</td><td>.882</td><td>.917</td></tr><tr><th>5</th><td>.669</td><td>.754</td><td>.833</td><td>.875</td></tr><tr><th>6</th><td>.621</td><td>.707</td><td>.789</td><td>.834</td></tr><tr><th>7</th><td>.582</td><td>.666</td><td>.750</td><td>.798</td></tr><tr><th>8</th><td>.549</td><td>.632</td><td>.715</td><td>.765</td></tr><tr><th>9</th><td>.521</td><td>.602</td><td>.685</td><td>.735</td></tr><tr><th>10</th><td>.497</td><td>.576</td><td>.658</td><td>.708</td></tr><tr><th>11</th><td>.476</td><td>.553</td><td>.634</td><td>.684</td></tr><tr><th>12</th><td>.458</td><td>.532</td><td>.612</td><td>.661</td></tr><tr><th>13</th><td>.441</td><td>.514</td><td>.592</td><td>.641</td></tr><tr><th>14</th><td>.426</td><td>.497</td><td>.574</td><td>.623</td></tr><tr><th>15</th><td>.412</td><td>.482</td><td>.558</td><td>.606</td></tr><tr><th>16</th><td>.400</td><td>.468</td><td>.543</td><td>.590</td></tr><tr><th>17</th><td>.389</td><td>.456</td><td>.529</td><td>.575</td></tr><tr><th>18</th><td>.378</td><td>.444</td><td>.516</td><td>.561</td></tr><tr><th>19</th><td>.369</td><td>.433</td><td>.503</td><td>.549</td></tr><tr><th>20</th><td>.360</td><td>.423</td><td>.492</td><td>.537</td></tr><tr><th>21</th><td>.352</td><td>.413</td><td>.482</td><td>.526</td></tr><tr><th>22</th><td>.344</td><td>.404</td><td>.472</td><td>.515</td></tr><tr><th>23</th><td>.337</td><td>.396</td><td>.462</td><td>.505</td></tr><tr><th>24</th><td>.330</td><td>.388</td><td>.453</td><td>.496</td></tr><tr><th>25</th><td>.323</td><td>.381</td><td>.445</td><td>.487</td></tr><tr><th>26</th><td>.317</td><td>.374</td><td>.437</td><td>.479</td></tr><tr><th>27</th><td>.311</td><td>.367</td><td>.430</td><td>.471</td></tr><tr><th>28</th><td>.306</td><td>.361</td><td>.423</td><td>.463</td></tr><tr><th>29</th><td>.301</td><td>.355</td><td>.416</td><td>.456</td></tr><tr><th>30</th><td>.296</td><td>.349</td><td>.409</td><td>.449</td></tr><tr><th>35</th><td>.275</td><td>.325</td><td>.381</td><td>.418</td></tr><tr><th>40</th><td>.257</td><td>.304</td><td>.358</td><td>.393</td></tr><tr><th>45</th><td>.243</td><td>.288</td><td>.338</td><td>.372</td></tr><tr><th>50</th><td>.231</td><td>.273</td><td>.322</td><td>.354</td></tr><tr><th>60</th><td>.211</td><td>.250</td><td>.295</td><td>.325</td></tr><tr><th>70</th><td>.195</td><td>.232</td><td>.274</td><td>.302</td></tr><tr><th>80</th><td>.183</td><td>.217</td><td>.257</td><td>.283</td></tr><tr><th>90</th><td>.173</td><td>.205</td><td>.242</td><td>.267</td></tr><tr><th>100</th><td>.164</td><td>.195</td><td>.230</td><td>.254</td></tr></tbody></table></div></details>
+  <p class="foot">Answers are kept in this browser only. Keyboard: <kbd>A</kbd>–<kbd>D</kbd> to answer, <kbd>←</kbd> <kbd>→</kbd> to move.</p>
+</div>
+
+<div id="store" aria-hidden="true">
+  <article class="card panel" id="intro" tabindex="-1">
+    <header class="q-head"><span class="role">How it works</span></header>
+    <h2>40 questions on Topics 13–17</h2>
+    <ul class="how">
+      <li>Click an answer. It is marked right or wrong, and the next question comes up.</li>
+      <li>The question you just answered stays on screen next to the new one.</li>
+      <li>Use the numbered bubbles to jump to any question, or Next to skip one.</li>
+      
+    </ul>
+  </article>
+  <article class="card panel" id="summary" tabindex="-1">
+    <header class="q-head"><span class="role">Results</span></header>
+    <p class="score" id="s-score"></p>
+    <p class="score-sub" id="s-sub"></p>
+    <div class="topics" id="s-topics"></div>
+    <div class="review" id="s-review"></div>
+    <div><button type="button" class="btn" id="reset2">Start over</button></div>
+  </article>
+</div>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<script>
+(() => {
+const DATA = {"slug": "mock-final-exam", "questions": [{"tag": "Topic 14", "title": "The independent-samples t-test", "stem": "A researcher randomly assigns ten volunteers, five each, to drink water or coffee, and counts the puzzles each one solves in ten minutes. Water: 0, 2, 4, 6, 8 ($M_1 = 4$). Coffee: 4, 8, 12, 11, 10 ($M_2 = 9$). A student finds the water group's sum of squares by squaring the five scores and adding them, which gives 120. What went wrong, and what is $SS$?", "opts": ["The mean was not subtracted from each score before squaring; $SS = 40$", "Nothing went wrong; $SS = 120$", "The total should be divided by $n - 1$; $SS = 30$", "The scores should be added before squaring; $SS = 400$"], "key": 0}, {"tag": "Topic 14", "title": "The independent-samples t-test", "stem": "Two independent groups of six people each have a pooled variance of $s_p^2 = 12$. What is $SS_1 + SS_2$?", "opts": ["$144$", "$24$", "$120$", "$60$"], "key": 2}, {"tag": "Topic 14", "title": "The independent-samples t-test", "stem": "A researcher randomly assigns ten volunteers, five each, to drink water or coffee, and counts the puzzles each one solves in ten minutes. Water: 0, 2, 4, 6, 8 ($M_1 = 4$). Coffee: 4, 8, 12, 11, 10 ($M_2 = 9$). If this study were repeated many times, the difference between the two group means would vary from one repetition to the next. What is the estimate of that variation, $s_{M_1 - M_2}$?", "opts": ["$1.41$ puzzles", "$10$ puzzles", "$2$ puzzles", "$4$ puzzles"], "key": 2}, {"tag": "Topic 14", "title": "The independent-samples t-test", "stem": "A researcher randomly assigns ten volunteers, five each, to drink water or coffee, and counts the puzzles each one solves in ten minutes. Water: 0, 2, 4, 6, 8 ($M_1 = 4$). Coffee: 4, 8, 12, 11, 10 ($M_2 = 9$). How many standard errors does the coffee group's mean lie above the water group's? That number is the $t$-statistic.", "opts": ["$2.50$", "$0.50$", "$3.54$", "$1.25$"], "key": 0}, {"tag": "Topic 14", "title": "The independent-samples t-test", "stem": "A researcher randomly assigns ten volunteers, five each, to drink water or coffee, and counts the puzzles each one solves in ten minutes. Water: 0, 2, 4, 6, 8 ($M_1 = 4$). Coffee: 4, 8, 12, 11, 10 ($M_2 = 9$). Before collecting the data, the researcher predicted that coffee would <em>raise<\/em> scores. For a one-tailed test at $\\alpha = .05$, which critical value applies, and what is the decision? (You may need the tables at the end of the exam.)", "opts": ["$t^{\\ast} = 1.860$; retain $H_0$", "$t^{\\ast} = 2.132$; retain $H_0$", "$t^{\\ast} = 3.355$; retain $H_0$", "$t^{\\ast} = 1.860$; reject $H_0$"], "key": 3}, {"tag": "Topic 14", "title": "The independent-samples t-test", "stem": "A report gives the 95 percent confidence interval for $\\mu_1 - \\mu_2$ as $-1.2$ to $6.8$. What were the difference between the sample means and the decision of the two-tailed test at $\\alpha = .05$?", "opts": ["$M_1 - M_2 = 2.8$; reject $H_0$, because most of the interval is above 0", "$M_1 - M_2 = 2.8$; retain $H_0$, because 0 lies inside the interval", "$M_1 - M_2 = 8.0$; retain $H_0$, because 0 lies inside the interval", "$M_1 - M_2 = 4.0$; reject $H_0$, because the interval is wide"], "key": 1}, {"tag": "Topic 14", "title": "The independent-samples t-test", "stem": "Two independent groups have means that differ by 4 points, and Cohen's d is $0.50$. What is the pooled variance, $s_p^2$?", "opts": ["$64$", "$8$", "$2$", "$16$"], "key": 0}, {"tag": "Topic 15", "title": "Analysis of variance (ANOVA)", "stem": "An independent-samples $t$-test and a one-way ANOVA are run on the same two groups. Which quantity from the $t$-test is the ANOVA's MS within?", "opts": ["The standard error of the difference between the means", "The squared difference between the two means", "The pooled variance", "The sum of squares of all the scores around the grand mean"], "key": 2}, {"tag": "Topic 15", "title": "Analysis of variance (ANOVA)", "stem": "A one-way ANOVA is run on the water group (0, 2, 4, 6, 8) and the coffee group (4, 8, 12, 11, 10) of Questions 1 to 7. Your earlier results may help. How much of the variability lies between the two groups, as SS between?", "opts": ["$12.5$", "$62.5$", "$25$", "$31.25$"], "key": 1}, {"tag": "Topic 15", "title": "Analysis of variance (ANOVA)", "stem": "An ANOVA summary table lists $df_{\\text{between}} = 1$ and $df_{\\text{within}} = 28$. How many groups and how many people were in the study?", "opts": ["1 group and 28 people", "2 groups and 29 people", "2 groups and 28 people", "2 groups and 30 people"], "key": 3}, {"tag": "Topic 15", "title": "Analysis of variance (ANOVA)", "stem": "A one-way ANOVA is run on the water group (0, 2, 4, 6, 8) and the coffee group (4, 8, 12, 11, 10) of Questions 1 to 7. Your earlier results may help. What does the ANOVA summary table show as its $F$?", "opts": ["$0.78$", "$12.5$", "$0.16$", "$6.25$"], "key": 3}, {"tag": "Topic 15", "title": "Analysis of variance (ANOVA)", "stem": "Two groups of ten people are compared with a one-way ANOVA, which gives $F = 4.60$. Is the result significant at $\\alpha = .05$? (You may need the tables at the end of the exam.)", "opts": ["No: $F$ is below $F^{\\ast}(2, 18) = 3.55$", "Yes: $F$ exceeds $F^{\\ast}(1, 18) = 4.41$", "No: $F$ is below $F^{\\ast}(1, 10) = 4.96$", "Yes: $F$ exceeds $F^{\\ast}(1, 20) = 4.35$"], "key": 1}, {"tag": "Topic 15", "title": "Analysis of variance (ANOVA)", "stem": "A one-way ANOVA reports SS between = 30 and $\\eta^2 = .20$. What is SS within?", "opts": ["$120$", "$150$", "$6$", "$24$"], "key": 0}, {"tag": "Topic 15", "title": "Analysis of variance (ANOVA)", "stem": "A one-way ANOVA on two groups of 11 people reports $F(1, 20) = 9.00$. Group 1 has the higher mean. What would an independent-samples $t$-test of group 1 minus group 2 report?", "opts": ["$t(20) = 9.00$", "$t(20) = 81.00$", "$t(20) = 3.00$", "$t(21) = 4.50$"], "key": 2}, {"tag": "Topic 13", "title": "The dependent-samples t-test", "stem": "Suppose instead that five volunteers were each tested twice, once after water and once after coffee, and gave the same ten numbers. As (water, coffee), they are (0, 4), (2, 8), (4, 12), (6, 11) and (8, 10). Before collecting the data, the researcher predicted that coffee would <em>raise<\/em> scores, and computes each difference as coffee $-$ water. Which null hypothesis and alternative hypothesis, $H_A (H_1)$, fit a one-tailed test?", "opts": ["$H_0: \\mu_D \\geq 0$ and $H_A: \\mu_D &lt; 0$", "$H_0: \\mu_D = 0$ and $H_A: \\mu_D \\neq 0$", "$H_0: \\mu_D \\leq 0$ and $H_A: \\mu_D &gt; 0$", "$H_0: M_D \\leq 0$ and $H_A: M_D &gt; 0$"], "key": 2}, {"tag": "Topic 13", "title": "The dependent-samples t-test", "stem": "Suppose instead that five volunteers were each tested twice, once after water and once after coffee, and gave the same ten numbers. As (water, coffee), they are (0, 4), (2, 8), (4, 12), (6, 11) and (8, 10). Each volunteer's difference score is coffee $-$ water. Which statement about the mean difference $M_D$ is true?", "opts": ["$M_D = 5$, the same as the difference between the two condition means", "$M_D = 6.25$, because the sum of the differences is divided by $n - 1$", "$M_D = 25$, the sum of the five differences", "$M_D$ cannot be found until the standard deviation of the differences is known"], "key": 0}, {"tag": "Topic 13", "title": "The dependent-samples t-test", "stem": "Suppose instead that five volunteers were each tested twice, once after water and once after coffee, and gave the same ten numbers. As (water, coffee), they are (0, 4), (2, 8), (4, 12), (6, 11) and (8, 10). How spread out are the five coffee $-$ water differences, as their standard deviation $s_D$?", "opts": ["$2$ puzzles", "$5$ puzzles", "$4.47$ puzzles", "$2.24$ puzzles"], "key": 3}, {"tag": "Topic 13", "title": "The dependent-samples t-test", "stem": "A dependent-samples study of 16 pairs reports a standard error of the mean difference of $s_{M_D} = 1.5$. What was $s_D$?", "opts": ["$24$", "$6$", "$0.375$", "$5.81$"], "key": 1}, {"tag": "Topic 13", "title": "The dependent-samples t-test", "stem": "Suppose instead that five volunteers were each tested twice, once after water and once after coffee, and gave the same ten numbers. As (water, coffee), they are (0, 4), (2, 8), (4, 12), (6, 11) and (8, 10). Testing $H_0: \\mu_D = 0$ with coffee $-$ water, what $t$ do these five volunteers give?", "opts": ["$5.00$", "$2.50$", "$11.18$", "$1.00$"], "key": 0}, {"tag": "Topic 13", "title": "The dependent-samples t-test", "stem": "A dependent-samples study of five pairs reports $t = 2.50$. A student says that a $t$ this far above 2 must be significant in a two-tailed test at $\\alpha = .05$. Is the student right? (You may need the tables at the end of the exam.)", "opts": ["Yes: with $df = 4$ the critical value is $2.132$, so $H_0$ is rejected", "Yes: with $df = 8$ the critical value is $2.306$, so $H_0$ is rejected", "No: with $df = 4$ the critical value is $2.776$, so $H_0$ is retained", "No: with $df = 5$ the critical value is $2.571$, so $H_0$ is retained"], "key": 2}, {"tag": "Topic 13", "title": "The dependent-samples t-test", "stem": "A dependent-samples study reports Cohen's d $= 0.50$, and the difference scores have $s_D = 14$. What was the mean difference $M_D$?", "opts": ["$28$", "$7$", "$0.04$", "$13.5$"], "key": 1}, {"tag": "Topic 13", "title": "The dependent-samples t-test", "stem": "A report gives the 95 percent confidence interval for $\\mu_D$ as $0.5$ to $3.5$. What was $M_D$, and what does a two-tailed test at $\\alpha = .05$ decide?", "opts": ["$M_D = 2$; retain $H_0$, because the interval is close to 0", "$M_D = 3$; reject $H_0$, because 0 lies outside the interval", "$M_D = 4$; retain $H_0$, because the interval is narrow", "$M_D = 2$; reject $H_0$, because 0 lies outside the interval"], "key": 3}, {"tag": "Topic 13", "title": "The dependent-samples t-test", "stem": "Suppose instead that five volunteers were each tested twice, once after water and once after coffee, and gave the same ten numbers. As (water, coffee), they are (0, 4), (2, 8), (4, 12), (6, 11) and (8, 10). Analyzed as pairs, these ten numbers have fewer degrees of freedom than they would as two separate groups, yet a smaller standard error. What makes the standard error smaller?", "opts": ["Five differences have a smaller mean than ten separate scores do", "Fewer degrees of freedom always give a smaller standard error", "The same people are counted twice, so the sample size is really 20", "Volunteers who score high after water also tend to score high after coffee, and taking differences removes that person-to-person variation"], "key": 3}, {"tag": "Topic 16", "title": "Correlation", "stem": "Four studies report these correlations. Which one shows the strongest linear relationship?", "opts": ["$r = .75$", "$r = -.85$", "$r = .10$", "$r = -.20$"], "key": 1}, {"tag": "Topic 16", "title": "Correlation", "stem": "Call the five volunteers' water scores $X$ and their coffee scores $Y$: (0, 4), (2, 8), (4, 12), (6, 11) and (8, 10), with $M_X = 4$ and $M_Y = 9$. Your earlier results may help. A student multiplies each $X$ by its $Y$ and adds the five products, getting 210, and calls this the sum of products. What should the student have done, and what is $SP$?", "opts": ["Multiplied each score's <em>deviations<\/em> from $M_X$ and $M_Y$; $SP = 30$", "Nothing else; $SP = 210$", "Divided the total by $n$; $SP = 42$", "Subtracted $M_X \\times M_Y$ from the total; $SP = 174$"], "key": 0}, {"tag": "Topic 16", "title": "Correlation", "stem": "Call the five volunteers' water scores $X$ and their coffee scores $Y$: (0, 4), (2, 8), (4, 12), (6, 11) and (8, 10), with $M_X = 4$ and $M_Y = 9$. Your earlier results may help. How strongly are the water and coffee scores related, as Pearson's $r$?", "opts": ["$.375$", "$.019$", "$.75$", "$1.33$"], "key": 2}, {"tag": "Topic 16", "title": "Correlation", "stem": "Call the five volunteers' water scores $X$ and their coffee scores $Y$: (0, 4), (2, 8), (4, 12), (6, 11) and (8, 10), with $M_X = 4$ and $M_Y = 9$. Your earlier results may help. A large correlation from only five pairs may still be a chance result. For a two-tailed test at $\\alpha = .05$, is this $r$ significant? (You may need the tables at the end of the exam.)", "opts": ["Yes: with $df = 3$ it only has to exceed $.687$", "Yes: with $df = 5$ it only has to exceed $.754$", "No: with $df = 3$ it would have to exceed $.878$", "No: with $df = 4$ it would have to exceed $.811$"], "key": 2}, {"tag": "Topic 16", "title": "Correlation", "stem": "In a study, $X$ accounts for 49 percent of the variability in $Y$, and people with higher $X$ tend to have lower $Y$. What is $r$?", "opts": ["$-.70$", "$.70$", "$-.49$", "$-.24$"], "key": 0}, {"tag": "Topic 16", "title": "Correlation", "stem": "Children who eat breakfast every day tend to have higher grades. A newspaper concludes that breakfast improves grades. What would be needed to support that claim?", "opts": ["A larger correlation between breakfast and grades", "A larger sample of children in the same kind of study", "A significance test showing that the correlation is not 0", "An experiment that randomly assigns children to eat breakfast or not"], "key": 3}, {"tag": "Topic 16", "title": "Correlation", "stem": "Suppose instead that five volunteers were each tested twice, once after water and once after coffee, and gave the same ten numbers. As (water, coffee), they are (0, 4), (2, 8), (4, 12), (6, 11) and (8, 10). Suppose every coffee score were 10 points higher. Which result would change?", "opts": ["Pearson's $r$, because the scores are farther apart; the dependent-samples $t$ stays the same", "The dependent-samples $t$, because $M_D$ rises by 10; Pearson's $r$ stays the same", "Both, because both are computed from the same scores", "Neither, because adding a constant never changes a statistic"], "key": 1}, {"tag": "Topic 17", "title": "Linear regression", "stem": "Call the five volunteers' water scores $X$ and their coffee scores $Y$: (0, 4), (2, 8), (4, 12), (6, 11) and (8, 10), with $M_X = 4$ and $M_Y = 9$. Your earlier results may help. By how many puzzles does the predicted coffee score rise for each extra puzzle solved after water?", "opts": ["$0.75$", "$1.33$", "$2.25$", "$5$"], "key": 0}, {"tag": "Topic 17", "title": "Linear regression", "stem": "A regression line has slope $b = 0.5$, with $M_X = 10$ and $M_Y = 12$. A student computes the intercept as $a = M_X - b M_Y = 4$. What is the correct intercept?", "opts": ["$4$; the student is right", "$17$, because $a = M_Y + b M_X$", "$7$, because $a = M_Y - b M_X$", "$11.5$, because $a = M_Y - b$"], "key": 2}, {"tag": "Topic 17", "title": "Linear regression", "stem": "Call the five volunteers' water scores $X$ and their coffee scores $Y$: (0, 4), (2, 8), (4, 12), (6, 11) and (8, 10), with $M_X = 4$ and $M_Y = 9$. Your earlier results may help. What coffee score does the regression line predict for a volunteer who solves 4 puzzles after water, the mean of $X$?", "opts": ["$4$, because the line predicts $Y = X$ at the mean", "$9$, the mean of $Y$: the line always passes through $(M_X, M_Y)$", "$3$, the slope times 4", "It cannot be predicted without the intercept"], "key": 1}, {"tag": "Topic 17", "title": "Linear regression", "stem": "Call the five volunteers' water scores $X$ and their coffee scores $Y$: (0, 4), (2, 8), (4, 12), (6, 11) and (8, 10), with $M_X = 4$ and $M_Y = 9$. Your earlier results may help. For the volunteer who scored 2 after water and 8 after coffee, the regression line predicts 7.5. What is the residual, and what does it mean?", "opts": ["$-0.5$: this volunteer scored 0.5 lower than the line predicts", "$+6$: this volunteer scored 6 higher after coffee than after water", "$-1$: this volunteer scored 1 below the mean of $Y$", "$+0.5$: this volunteer scored 0.5 higher than the line predicts"], "key": 3}, {"tag": "Topic 17", "title": "Linear regression", "stem": "A regression has $SS_Y = 50$ and $SS_{\\text{residual}} = 32$. What proportion of the variability in $Y$ does the line account for?", "opts": ["$.64$", "$.60$", "$.18$", "$.36$"], "key": 3}, {"tag": "Topic 17", "title": "Linear regression", "stem": "A regression on 12 people reports $F = 8.00$ with $SS_{\\text{model}} = 40$. What is $SS_{\\text{residual}}$?", "opts": ["$5$", "$50$", "$320$", "$55$"], "key": 1}, {"tag": "Topic 17", "title": "Linear regression", "stem": "A researcher randomly assigns ten volunteers, five each, to drink water or coffee, and counts the puzzles each one solves in ten minutes. Water: 0, 2, 4, 6, 8 ($M_1 = 4$). Coffee: 4, 8, 12, 11, 10 ($M_2 = 9$). Suppose the ten scores are entered in a regression that codes water as $X = 0$ and coffee as $X = 1$. What do the intercept and the slope of the line equal?", "opts": ["The intercept is the water group's mean, 4; the slope is the difference between the two means, 5", "The intercept is the coffee group's mean, 9; the slope is the water group's mean, 4", "The intercept is the grand mean, 6.5; the slope is the difference between the two means, 5", "The intercept is 0; the slope is the coffee group's mean, 9"], "key": 0}, {"tag": "Topics 13–17", "title": "Choosing the analysis", "stem": "An admissions office has the entrance-test score and the first-year grade point average of 200 students, and wants an equation that estimates the grade point average of a new applicant from the test score. Which analysis gives it?", "opts": ["An independent-samples $t$-test, because test scores and grades are different measures", "A dependent-samples $t$-test, because each student has two scores", "Linear regression, because it gives the line that predicts one variable from the other", "A one-way ANOVA, because there are more than two students"], "key": 2}, {"tag": "Topics 13–17", "title": "Choosing the analysis", "stem": "Twenty married couples each rate their satisfaction with the marriage, and a researcher asks whether wives rate it higher than their husbands do. Why is an independent-samples $t$-test the wrong choice?", "opts": ["There are 40 people, which is too many for a $t$-test", "Ratings cannot be averaged, so no $t$-test applies", "Each wife's rating is paired with her husband's, so the two sets of scores are related; a dependent-samples $t$-test fits", "Wives and husbands are two groups, so only an ANOVA can compare them"], "key": 2}, {"tag": "Topics 13–17", "title": "Choosing the analysis", "stem": "A researcher compares four diets by running a separate $t$-test on every pair of diets. How many tests is that, and what is the problem?", "opts": ["Six tests; the chance of at least one Type I error across them is well above .05", "Four tests; each one has too few degrees of freedom", "Six tests; the chance of at least one Type II error across them is exactly .05", "Three tests; none, as long as each uses $\\alpha = .05$"], "key": 0}], "topics": [{"tag": "Topic 14", "short": "T14", "title": "The independent-samples t-test", "first": 1, "last": 7}, {"tag": "Topic 15", "short": "T15", "title": "Analysis of variance (ANOVA)", "first": 8, "last": 14}, {"tag": "Topic 13", "short": "T13", "title": "The dependent-samples t-test", "first": 15, "last": 23}, {"tag": "Topic 16", "short": "T16", "title": "Correlation", "first": 24, "last": 30}, {"tag": "Topic 17", "short": "T17", "title": "Linear regression", "first": 31, "last": 37}, {"tag": "Topics 13–17", "short": "T13–17", "title": "Choosing the analysis", "first": 38, "last": 40}]};
+const Q = DATA.questions, N = Q.length, L = 'ABCD';
+const PAPER = Q.map(q => L[q.key]).join('');
+const SAVE = 'psyc220:' + DATA.slug;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const slotPrev = $('slot-prev'), slotCur = $('slot-cur'), store = $('store');
+const intro = $('intro'), summary = $('summary'), live = $('live');
+const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6 7.4-8.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CROSS = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+
+let answers = Array(N).fill(null), cur = 1, timer = 0;
+try {
+  const s = JSON.parse(localStorage.getItem(SAVE) || 'null');
+  if (s && s.paper === PAPER && Array.isArray(s.answers) && s.answers.length === N) {
+    answers = s.answers;
+    cur = Math.min(Math.max(1, s.cur | 0), N + 1);
+  }
+} catch (e) {}
+const save = () => { try { localStorage.setItem(SAVE, JSON.stringify({ paper: PAPER, answers, cur })); } catch (e) {} };
+const result = i => answers[i] === null ? '' : answers[i] === Q[i].key ? 'right' : 'wrong';
+
+// ---- build every card once, so MathJax typesets each one exactly once ----
+const cards = Q.map((q, i) => {
+  const el = document.createElement('article');
+  el.className = 'card q';
+  el.tabIndex = -1;
+  el.innerHTML =
+    `<header class="q-head"><span class="role"></span>` +
+    `<span class="num">Question ${i + 1}<span class="of"> of ${N}</span></span>` +
+    `<span class="topic"><b>${q.tag}</b> · ${q.title}</span>` +
+    `<span class="verdict" hidden></span></header>` +
+    `<p class="stem">${q.stem}</p><ol class="opts">` +
+    q.opts.map((o, j) =>
+      `<li><button type="button" class="opt" data-j="${j}">` +
+      `<span class="bubble">${L[j]}</span><span class="text">${o}</span>` +
+      `<span class="mark"></span><span class="sr"></span></button></li>`).join('') +
+    `</ol>`;
+  el.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => choose(i, +b.dataset.j)));
+  store.append(el);
+  return el;
+});
+
+const dots = [];
+for (const t of DATA.topics) {
+  const g = document.createElement('div');
+  g.className = 'grp';
+  g.innerHTML = `<span class="grp-label" title="${t.tag} · ${t.title}">${t.short}</span><div class="dots"></div>`;
+  for (let n = t.first; n <= t.last; n++) {
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'dot';
+    d.textContent = n;
+    d.addEventListener('click', () => go(n));
+    g.lastChild.append(d);
+    dots[n - 1] = d;
+  }
+  $('sheet').append(g);
+}
+
+// ---- painting -------------------------------------------------------------
+function paint(i) {
+  const el = cards[i], a = answers[i], k = Q[i].key, done = a !== null;
+  el.classList.toggle('done', done);
+  el.querySelectorAll('.opt').forEach((b, j) => {
+    const isKey = done && j === k, isPick = done && j === a;
+    b.classList.toggle('key', isKey);
+    b.classList.toggle('miss', isPick && !isKey);
+    b.querySelector('.mark').innerHTML = isKey ? CHECK : isPick ? CROSS : '';
+    b.querySelector('.sr').textContent =
+      isKey ? (isPick ? ', your answer, correct' : ', the correct answer')
+            : isPick ? ', your answer, incorrect' : '';
+  });
+  const v = el.querySelector('.verdict');
+  v.className = 'verdict ' + result(i);
+  v.innerHTML = !done ? 'Not answered'
+    : a === k ? CHECK + 'Correct' : CROSS + 'Incorrect · answer ' + L[k];
+  v.hidden = !done && !el.classList.contains('is-prev');
+}
+
+function paintSheet() {
+  dots.forEach((d, i) => {
+    const r = result(i);
+    d.className = 'dot' + (r ? ' ' + r : '');
+    d.setAttribute('aria-label', `Question ${i + 1}` + (r === 'right' ? ', correct' : r === 'wrong' ? ', incorrect' : ''));
+    if (i === cur - 1) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+  });
+  const done = answers.filter(a => a !== null).length;
+  const right = answers.filter((a, i) => a !== null && a === Q[i].key).length;
+  $('tally').innerHTML = done ? `<b>${right}</b> of ${done} correct` : `${N} questions`;
+  $('back').disabled = cur === 1;
+  $('next').disabled = cur > N;
+  $('reset').disabled = done === 0;
+}
+
+function paintSummary() {
+  const right = answers.filter((a, i) => a !== null && a === Q[i].key).length;
+  const skipped = answers.filter(a => a === null).length;
+  $('s-score').textContent = `${right} of ${N} correct`;
+  $('s-sub').textContent = skipped ? `${skipped} not answered` : `${Math.round(100 * right / N)} percent`;
+  $('s-topics').innerHTML = DATA.topics.map(t => {
+    let r = 0;
+    for (let n = t.first; n <= t.last; n++) if (result(n - 1) === 'right') r++;
+    const of = t.last - t.first + 1;
+    return `<span class="t-name"><b>${t.short}</b>${t.title}</span>` +
+           `<span class="meter" role="img" aria-label="${r} of ${of}"><i style="width:${100 * r / of}%"></i></span>` +
+           `<span class="t-n">${r} / ${of}</span>`;
+  }).join('');
+  const redo = Q.map((_, i) => i).filter(i => result(i) !== 'right');
+  const box = $('s-review');
+  box.textContent = '';
+  if (redo.length) {
+    box.append(document.createTextNode('Review:'));
+    for (const i of redo) {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'dot ' + result(i);
+      d.textContent = i + 1;
+      d.setAttribute('aria-label', `Go to question ${i + 1}`);
+      d.addEventListener('click', () => go(i + 1));
+      box.append(d);
+    }
+  }
+}
+
+// ---- placing two cards on the stage --------------------------------------
+function place(dir) {
+  const left = cur === 1 ? intro : cards[cur - 2];
+  const right = cur > N ? summary : cards[cur - 1];
+  if (right === summary) paintSummary();
+  const animate = dir && !reduce;
+  const first = new Map();
+  if (animate) for (const el of [left, right])
+    if (el.parentElement === slotPrev || el.parentElement === slotCur) first.set(el, el.getBoundingClientRect());
+  // Fast clicking can start a move before the last one ends; finish it first.
+  for (const el of [left, right]) el.getAnimations().forEach(a => a.cancel());
+  for (const slot of [slotPrev, slotCur])
+    for (const el of [...slot.children]) if (el !== left && el !== right) store.append(el);
+  slotPrev.append(left);
+  slotCur.append(right);
+  for (const [el, isPrev] of [[left, true], [right, false]]) {
+    el.classList.toggle('is-prev', isPrev);
+    const i = cards.indexOf(el);
+    if (i < 0) continue;
+    el.querySelector('.role').textContent = isPrev ? 'Previous' : 'Now';
+    el.querySelectorAll('.opt').forEach(b => { b.disabled = isPrev || answers[i] !== null; });
+    paint(i);
+  }
+  if (animate) for (const el of [left, right]) {
+    const f = first.get(el);
+    if (f) {
+      const l = el.getBoundingClientRect(), dx = f.left - l.left, dy = f.top - l.top;
+      if (dx || dy) el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }],
+                               { duration: 420, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+    } else {
+      el.animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: 'none' }],
+                 { duration: 320, delay: 90, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' });
+    }
+  }
+  paintSheet();
+}
+
+function go(n) {
+  clearTimeout(timer);
+  timer = 0;
+  n = Math.min(Math.max(1, n), N + 1);
+  if (n === cur) return;
+  const dir = Math.sign(n - cur), a = document.activeElement;
+  const hadFocus = a && a !== document.body && (slotPrev.contains(a) || slotCur.contains(a));
+  cur = n;
+  place(dir);
+  save();
+  const r = slotCur.getBoundingClientRect();
+  if (r.top < 0 || r.top > innerHeight * .6) slotCur.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  if (hadFocus) slotCur.firstElementChild.focus({ preventScroll: true });
+}
+
+function choose(i, j) {
+  if (i !== cur - 1 || answers[i] !== null || timer) return;
+  answers[i] = j;
+  cards[i].querySelectorAll('.opt').forEach(b => { b.disabled = true; });
+  paint(i);
+  paintSheet();
+  save();
+  live.textContent = j === Q[i].key ? `Question ${i + 1}: correct.`
+    : `Question ${i + 1}: incorrect. The answer is ${L[Q[i].key]}.`;
+  timer = setTimeout(() => go(i + 2), 750);
+}
+
+function resetAll() {
+  clearTimeout(timer);
+  timer = 0;
+  answers = Array(N).fill(null);
+  cards.forEach((_, i) => paint(i));
+  const dir = cur === 1 ? 0 : -1;
+  cur = 1;
+  place(dir);
+  save();
+  live.textContent = 'All answers cleared.';
+}
+
+// The viewer cannot show confirm(), so clearing takes a second click.
+for (const btn of [$('reset'), $('reset2')]) {
+  const label = btn.textContent;
+  let armed = 0;
+  btn.addEventListener('click', () => {
+    if (!armed) {
+      btn.textContent = 'Clear all answers?';
+      btn.classList.add('armed');
+      armed = setTimeout(() => { armed = 0; btn.textContent = label; btn.classList.remove('armed'); }, 4000);
+      return;
+    }
+    clearTimeout(armed);
+    armed = 0;
+    btn.textContent = label;
+    btn.classList.remove('armed');
+    resetAll();
+  });
+}
+
+$('back').addEventListener('click', () => go(cur - 1));
+$('next').addEventListener('click', () => go(cur + 1));
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const k = e.key.toLowerCase();
+  let j = -1;
+  if (k.length === 1) { j = 'abcd'.indexOf(k); if (j < 0) j = '1234'.indexOf(k); }
+  if (j >= 0) { if (cur <= N) choose(cur - 1, j); e.preventDefault(); return; }
+  // PageDown/PageUp are what most presentation clickers send.
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { go(cur + 1); e.preventDefault(); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { go(cur - 1); e.preventDefault(); }
+});
+
+cards.forEach((_, i) => paint(i));
+place(0);
+})();
+</script>
+</body>
+</html>
